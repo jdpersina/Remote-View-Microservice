@@ -6,9 +6,11 @@
 api: yes
 
 paths:
-  # A fake camera for testing. It shows nothing until you run the ffmpeg
-  # command from the README, which sends a test pattern to it.
+  # When not using a real camera and a viewer opens this path, MediaMTX runs ffmpeg
+  # and publishes a moving test pattern. ffmpeg must be installed.
   test_camera:
+    runOnDemand: "ffmpeg -re -f lavfi -i testsrc=size=1280x720:rate=30 -pix_fmt yuv420p -c:v libx264 -preset ultrafast -b:v 600k -f rtsp rtsp://127.0.0.1:$RTSP_PORT/$MTX_PATH"
+    runOnDemandRestart: yes
 
   # Real cameras are NOT listed here, because their addresses contain
   # passwords. Put them in .env instead (see .env.example). MediaMTX adds
