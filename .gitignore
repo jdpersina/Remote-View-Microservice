@@ -1,0 +1,8 @@
+.DS_Store
+.vscode/
+.env
+.venv/
+__pycache__/
+mediamtx
+auto.key
+auto.crt

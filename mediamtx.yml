@@ -1,0 +1,15 @@
+# MediaMTX settings for the Remote View Microservice.
+# Anything not listed here keeps MediaMTX's default value.
+
+# Turn on the control API so the microservice can list cameras.
+# By default only this computer (localhost) can use it.
+api: yes
+
+paths:
+  # A fake camera for testing. It shows nothing until you run the ffmpeg
+  # command from the README, which sends a test pattern to it.
+  test_camera:
+
+  # Real cameras are NOT listed here, because their addresses contain
+  # passwords. Put them in .env instead (see .env.example). MediaMTX adds
+  # each one as a camera when started with ./run_mediamtx.sh.
